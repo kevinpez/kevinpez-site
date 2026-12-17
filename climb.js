@@ -167,7 +167,7 @@ day.forEach(function(d){ d.sun.normalize(); d.sc=new T.Color(d.sc); d.hc=new T.C
 /* what each part of the page shows. h climber height, d distance, e eye height above climber, l look height above climber, a angle, t time, x sideways, v veil on phones */
 var shots={top:{h:93.4,d:31,e:-9,l:1.6,a:-.34,t:0,x:.2,v:0,yr:2026},about:{h:88,d:17,e:-1,l:.6,a:.42,t:.2,x:.25,v:.74,yr:2026},now:{h:80,d:24,e:1.5,l:.6,a:.62,t:.75,x:.24,v:.76,yr:2024},
  tools:{h:71,d:27,e:1,l:.5,a:.2,t:1.15,x:.24,v:.76,yr:2022},telecom:{h:60,d:36,e:5,l:0,a:-.28,t:1.8,x:.24,v:.76,yr:2016},valley:{h:52,d:70,e:24,l:11.5,a:.1,t:2.72,x:.22,v:0,yr:2011},
- early:{h:32,d:36,e:4,l:1,a:-.4,t:2.85,x:.24,v:.72,yr:2005},skills:{h:14,d:33,e:3,l:1,a:.18,t:3,x:.24,v:.74,yr:2003},end:{h:2.4,d:47,e:7,l:7,a:.3,t:3,x:.17,v:0,yr:2003}};
+ early:{h:32,d:36,e:4,l:1,a:-.4,t:2.85,x:.24,v:.72,yr:2006},skills:{h:14,d:33,e:3,l:1,a:.18,t:3,x:.24,v:.74,yr:2004},end:{h:2.4,d:47,e:7,l:7,a:.3,t:3,x:.17,v:0,yr:2004}};
 var marks=[],els=[].slice.call(document.querySelectorAll('[data-shot]')),year=document.getElementById('year'),veil=document.getElementById('veil'),W=1,Hh=1;
 function measure(){ W=innerWidth; Hh=innerHeight; small=W<=820; R.setSize(W,Hh,false); cam.aspect=W/Hh; var max=root.scrollHeight-Hh;
   marks=els.map(function(e){ var r=e.getBoundingClientRect(),t=r.top+scrollY,c=t+r.height/2-Hh/2; return {s:shots[e.dataset.shot],a:Math.max(0,Math.min(max,r.height>Hh?t-Hh*.1:c)),b:Math.max(0,Math.min(max,r.height>Hh?t+r.height-Hh*.9:c))}; });
