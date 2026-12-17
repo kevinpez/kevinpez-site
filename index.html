@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+            (*)
+            /|\
+           /_|_\
+          /\ | /\
+         /__\|/__\
+        /\  /|\  /\
+       /__\/_|_\/__\
+      /    \ | /    \
+     /______\|/______\
+
+  You opened the enclosure. Good instinct.
+  Check the power first. Then check the fiber. Then check the fiber again.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin Pesenecker</title>
+<meta name="description" content="Field engineer in Colorado. Camera systems, networks and fiber.">
+<meta name="X-Clacks-Overhead" content="GNU Kailash">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page is a climb down a tower. Top is today at noon, the ground is 2003 at night. Words on the left, tower on the right. */
+:root{
+  --sky:#24406f; --ink:#0b1426; --snow:#f4f7fb; --soft:#cfdaea; --hivis:#e8ff1f; --line:rgba(207,218,234,.34);
+  --display:"Barlow","Helvetica Neue",Arial,sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:linear-gradient(#24406f,#4d6c9c 30%,#7a5460 55%,#0b1426 80%);color:var(--snow);font:400 18px/1.6 var(--body);overflow-x:hidden}
+.gl body{background:none}
+#scene,#veil{position:fixed;inset:0;width:100%;height:100%}
+#scene{display:none;z-index:-2}.gl #scene{display:block}
+#veil{z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(11,20,38,.74),rgba(11,20,38,.5) 34%,rgba(11,20,38,0) 62%)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hivis);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12;letter-spacing:-.012em}
+.part{width:min(1240px,100% - 48px);margin-inline:auto;padding:17vh 0}
+.part>div{max-width:570px;display:flex;flex-direction:column;gap:20px}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:60px 0}
+h1{font-size:clamp(48px,6.2vw,96px);font-weight:600;letter-spacing:-.025em;line-height:.98}
+.hero p{font-size:clamp(20px,1.7vw,23px);line-height:1.42;max-width:23em}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.links a{padding:12px 20px;font-weight:600;text-decoration:none;border:2px solid var(--snow)}
+.links a:first-child{background:var(--hivis);border-color:var(--hivis);color:var(--ink)}
+.links a:hover{background:var(--snow);border-color:var(--snow);color:var(--ink)}
+h2{font-size:clamp(30px,3vw,42px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+.when{font:500 18px/1.2 var(--display);color:var(--hivis)}
+.at{font-weight:500;color:var(--soft);margin-top:-12px}
+.part ul{padding-left:1.1em;display:grid;gap:10px}
+.part li::marker{color:var(--hivis)}
+img{display:block;width:100%;object-fit:cover}
+.me{aspect-ratio:5/4;object-position:50% 70%}
+.valley{min-height:150vh;display:flex;align-items:center;padding:0}
+.valley p{max-width:17em;font:500 clamp(25px,2.4vw,34px)/1.25 var(--display);text-wrap:balance;text-shadow:0 1px 18px rgba(11,20,38,.8)}
+.part>.early{display:grid;gap:64px}
+.early>div,.list>div{display:flex;flex-direction:column;gap:12px}
+.list{display:grid;gap:26px;margin-top:8px}
+.list>div{gap:5px}
+dl{border-top:2px solid var(--snow);margin-top:6px}
+dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+.end{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:60px 0}
+#clock{position:fixed;right:28px;bottom:20px;font:600 clamp(40px,4.2vw,64px)/1 var(--display);font-variant-numeric:tabular-nums;display:none;text-shadow:0 1px 18px rgba(11,20,38,.7);pointer-events:none}
+.gl #clock{display:block}
+@media (max-width:820px){
+  body{font-size:17px}
+  #veil{background:var(--ink)}
+  .part{padding:13vh 0}
+  .hero{align-items:flex-end;padding:0 0 64px}
+  .hero>div{gap:14px}
+  h1{font-size:clamp(46px,13vw,84px)}
+  .hero p{text-shadow:0 1px 12px rgba(11,20,38,.75)}
+  .hero::before,.end::before,.valley::before{content:"";position:absolute;left:0;right:0;height:100vh;height:100svh;z-index:-1;pointer-events:none}
+  .hero::before{top:0;background:linear-gradient(rgba(11,20,38,0) 38%,rgba(11,20,38,.9) 62%)}
+  .end::before{bottom:0;background:linear-gradient(rgba(11,20,38,.92) 34%,rgba(11,20,38,0) 58%)}
+  .valley{align-items:flex-end;padding:0 0 46vh}
+  .valley p{background:rgba(11,20,38,.72);padding:14px 16px;max-width:none}
+  .end{align-items:flex-start;padding:15vh 0 60px}
+  #clock{right:16px;bottom:10px;font-size:38px}
+  dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media print{
+  #scene,#veil,#clock,.links,img,.valley{display:none!important}
+  html,body{background:#fff!important;color:#000;font-size:10.5pt;line-height:1.4}
+  .part{width:auto;padding:8pt 0;min-height:0;display:block}.part>div{max-width:none;gap:5pt}
+  h1{font-size:32pt}h2{font-size:18pt}h3{font-size:13pt}.when,.at{color:#333}.at{margin:0}.early,.list{gap:8pt}dl div{padding:3pt 0}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil"></div>
+<main style="position:relative">
+  <section class="part hero" data-shot="top"><div>
+    <h1>Kevin<br>Pesenecker</h1>
+    <p>I'm a field engineer in Colorado. I install and repair camera systems, networks and fiber, and I write small tools that help with the work.</p>
+    <nav class="links" aria-label="Contact"><a href="https://www.linkedin.com/in/kevinpez">Message me on LinkedIn</a><a href="https://github.com/kevinpez">GitHub</a></nav>
+  </div></section>
+
+  <section class="part" data-shot="about"><div>
+    <h2>Ballparks and mountaintops</h2>
+    <img class="me" src="img/kevin.jpg" alt="Kevin Pesenecker in a yellow hard hat on a snowy Colorado mountaintop">
+    <p>I've been installing and fixing equipment for a little over 20 years. These days it's mostly ballparks. Before that it was mostly mountaintops.</p>
+    <p>I used to climb towers for work. Now I leave that to the little guy on this page. He starts today at the top and reaches 2003 at the ground.</p>
+  </div></section>
+
+  <!-- The books are off by 75 cents. Somebody should look into that. -->
+  <section class="part" data-shot="now"><div>
+    <p class="when">2022 to now</p>
+    <h2>Senior Field Services Engineer</h2>
+    <p class="at">KinaTrax / Hawk-Eye Innovations (Sony Sports)</p>
+    <ul>
+      <li>Install and calibrate motion capture cameras. So far that's more than 100 sites: MLB and Triple-A ballparks, NBA and college venues, and medical facilities. In 2026 the work took me to Japan and South Korea.</li>
+      <li>Rewrote the install documentation and standardized the setup, which brought the average install from 10 days to under 5.</li>
+      <li>Install the Automated Ball-Strike system in major and minor league ballparks.</li>
+      <li>Trained the first five field engineers at KinaTrax and wrote procedures the team still uses.</li>
+      <li>Fix camera, network and live data problems on game days.</li>
+    </ul>
+  </div></section>
+
+  <section class="part" data-shot="tools"><div>
+    <h2>Small tools I've written</h2>
+    <div class="list">
+      <!-- Have you tried swapping TX and RX? -->
+      <div><h3>Fiber checker</h3><p>A dirty fiber connector can look like a dead camera. This reads the light level on every fiber and shows which one is the problem.</p></div>
+      <div><h3>Camera health check</h3><p>Finds every camera on the network and traces a fault to the port, the cable or the settings.</p></div>
+      <div><h3>Remote power control</h3><p>Restarts stuck equipment without a drive to the site.</p></div>
+      <div><h3><a href="https://github.com/kevinpez/mikrotik-cursor-mcp">MikroTik for AI tools</a></h3><p>Lets AI coding assistants manage MikroTik routers. The code is public.</p></div>
+    </div>
+  </div></section>
+
+  <section class="part" data-shot="telecom"><div>
+    <p class="when">2011 to 2022</p>
+    <h2>Technical Co-Founder and IT Manager</h2>
+    <p class="at">Colorado Central Telecom, merged with Visionary Broadband</p>
+    <img src="img/tower.jpg" alt="A climber in a harness working below three microwave dishes on a steel tower, against a deep blue sky">
+    <ul>
+      <li>Joined as the first employee and designed the network: fiber routes, servers, firewalls, phones, routing and backbone links up to 100 Gbps.</li>
+      <li>Built and climbed towers with radio gear and solar power, in all kinds of weather.</li>
+      <li>Hired and trained a team of five technicians working across several counties.</li>
+      <li>Worked on the government contracts that connected hospitals and emergency services, and handled the FCC radio licensing.</li>
+      <li>Handled the technical side of the merger.</li>
+    </ul>
+  </div></section>
+
+  <!-- We looked at RFC 1149 for the last mile. Too windy up here, and the hawks got the packets. -->
+  <section class="part valley" data-shot="valley"><div>
+    <p>There are 4,500 lights in this valley, one for each customer we connected. The 100 red ones are towers.</p>
+  </div></section>
+
+  <section class="part" data-shot="early"><div class="early">
+    <div><p class="when">2003 to 2015</p><h2>Founder and Web Developer</h2><p class="at" style="margin:0">CrestoneWeb.com</p>
+      <p>Built more than 100 websites for local and regional clients, and ran the hosting, the projects and the budgets.</p></div>
+    <div><p class="when">2003 to 2006</p><h2>Field Service Engineer</h2><p class="at" style="margin:0">Fujifilm, as a subcontractor</p>
+      <p>Installed, calibrated and repaired more than 75 photo lab systems across the western U.S.</p></div>
+  </div></section>
+
+  <section class="part" data-shot="skills"><div>
+    <h2>What I work with</h2>
+    <dl>
+      <div><dt>Cameras</dt><dd>Markerless motion capture, multi-camera calibration, high-speed cameras, CoaXPress, PTP time sync</dd></div>
+      <div><dt>Networks</dt><dd>MikroTik, Cisco, Juniper, Fortinet, NETGEAR, NVIDIA Mellanox, VPN, firewalls, VoIP, links tested up to 400 Gbps</dd></div>
+      <div><dt>Field</dt><dd>Fiber splicing and testing, radio links, solar and off-grid power, tower construction</dd></div>
+      <div><dt>Software</dt><dd>Python, Bash, PowerShell, Linux, Windows Server, monitoring, Claude API and AI agents</dd></div>
+      <div><dt>Training</dt><dd>Previously certified: MikroTik network associate (MTCNA), Comtrain tower climber. Vendor training from Fortinet and Cisco.</dd></div>
+    </dl>
+  </div></section>
+
+  <!-- It was DNS. -->
+  <section class="part end" data-shot="end"><div>
+    <h2>Get in touch</h2>
+    <p>LinkedIn is the best way to reach me.</p>
+    <nav class="links" aria-label="Contact, again"><a href="https://www.linkedin.com/in/kevinpez">Message me on LinkedIn</a><a href="https://github.com/kevinpez">GitHub</a></nav>
+  </div></section>
+</main>
+<div id="clock" aria-hidden="true"><span id="year">2026</span></div>
+<script src="three.min.js"></script>
+<script src="climb.js"></script>
+<script>console.log("%clink up, 0 CRC errors","font:600 15px monospace;color:#3a9b4b","\nIf you are reading this, we would probably get along.")</script>
+</body>
+</html>
